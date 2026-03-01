@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prime Graphics Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif}
+    body{background:#0b0b0b;color:#fff}
+    a{text-decoration:none;color:inherit}
+    header{position:sticky;top:0;background:#000;padding:15px 30px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #222}
+    .logo{font-weight:600;font-size:22px;text-shadow:0 0 10px #0ff}
+    nav a{margin-left:20px;padding:8px 12px;border-radius:8px}
+    nav a:hover{box-shadow:0 0 10px #f0f,0 0 20px #0ff}
+    .hero{padding:60px 20px;text-align:center;background:linear-gradient(180deg,#000,#111)}
+    .hero h1{font-size:40px;text-shadow:0 0 15px #0ff}
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;padding:40px}
+    .card{background:#111;border-radius:16px;padding:20px;text-align:center;box-shadow:0 0 15px rgba(0,255,255,.2)}
+    .card img{width:100%;border-radius:12px}
+    .price{margin:10px 0;color:#0ff}
+    button{padding:10px 15px;border:none;border-radius:10px;background:#111;color:#fff;cursor:pointer;box-shadow:0 0 10px #f0f}
+    button:hover{box-shadow:0 0 20px #0ff}
+    .cart{position:fixed;right:0;top:0;width:320px;height:100%;background:#000;border-left:1px solid #222;padding:20px;overflow:auto}
+    .cart h2{margin-bottom:10px}
+    .cart-item{display:flex;justify-content:space-between;margin:8px 0}
+    footer{padding:20px;text-align:center;border-top:1px solid #222;background:#000}
+    @media(max-width:768px){.cart{width:100%}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">Prime Graphics</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#products">Shop</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+<section class="hero">
+  <h1>Welcome to Prime Graphics Store</h1>
+  <p>Premium Design Assets & Services</p>
+</section>
+<section id="products" class="products"></section>
+<div class="cart" id="cart">
+  <h2>Cart</h2>
+  <div id="cartItems"></div>
+  <h3>Total: $<span id="total">0</span></h3>
+</div>
+<footer>
+  <p>© 2026 Prime Graphics | All Rights Reserved</p>
+</footer>
+<script>
+  const products=[
+    {id:1,name:'Logo Design',price:20,img:'https://via.placeholder.com/300x200'},
+    {id:2,name:'Flyer Design',price:15,img:'https://via.placeholder.com/300x200'},
+    {id:3,name:'Social Media Post',price:10,img:'https://via.placeholder.com/300x200'},
+    {id:4,name:'Thumbnail Design',price:8,img:'https://via.placeholder.com/300x200'}
+  ];
+
+  const productContainer=document.getElementById('products');
+  const cartItems=document.getElementById('cartItems');
+  const totalEl=document.getElementById('total');
+  let cart=[];
+
+  function renderProducts(){
+    productContainer.innerHTML=products.map(p=>`
+      <div class="card">
+        <img src="${p.img}" alt="${p.name}"/>
+        <h3>${p.name}</h3>
+        <div class="price">$${p.price}</div>
+        <button onclick="addToCart(${p.id})">Add to Cart</button>
+      </div>`).join('');
+  }
+
+  function addToCart(id){
+    const product=products.find(p=>p.id===id);
+    cart.push(product);
+    renderCart();
+  }
+
+  function removeItem(index){
+    cart.splice(index,1);
+    renderCart();
+  }
+
+  function renderCart(){
+    cartItems.innerHTML=cart.map((item,i)=>`
+      <div class="cart-item">
+        <span>${item.name}</span>
+        <button onclick="removeItem(${i})">X</button>
+      </div>`).join('');
+    const total=cart.reduce((sum,i)=>sum+i.price,0);
+    totalEl.textContent=total;
+  }
+
+  renderProducts();
+</script>
+</body>
+</html>
